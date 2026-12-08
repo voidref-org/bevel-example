@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/special/64x64/hint.png" id="1_wowr4"]
+
+[resource]
+resource_name = "hint"
+albedo_texture = ExtResource("1_wowr4")
+uv1_triplanar = false
+texture_filter = 2

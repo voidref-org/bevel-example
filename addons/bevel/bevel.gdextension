@@ -1,0 +1,14 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.7"
+reloadable = false
+
+[icons]
+BevelMaterialLibrary = "res://addons/bevel/assets/icons/uv-pack.svg"
+BevelMaterialLibraryCategory = "res://addons/bevel/assets/icons/uv-frame-texture.svg"
+
+[libraries]
+linux.editor.x86_64 = "res://addons/bevel/bin/editor/bevel.so"
+windows.editor.x86_64 = "res://addons/bevel/bin/editor/bevel.dll"
+macos.editor.arm64 = "res://addons/bevel/bin/editor/bevel.dylib"
+

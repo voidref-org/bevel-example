@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://delf1t6rh60yt"]
+
+[ext_resource type="Texture2D" uid="uid://djnnwk0jaya1g" path="res://addons/bevel/assets/textures/prototype/basic/128x128/cyan_grid.png" id="1_idd75"]
+
+[resource]
+resource_name = "cyan_grid"
+albedo_texture = ExtResource("1_idd75")
+texture_filter = 2

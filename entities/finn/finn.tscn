@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/human/human_male.obj" id="1_human"]
+[ext_resource type="Script" path="res://entities/finn/finn.gd" id="2_finn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_reference"]
+albedo_color = Color(0.66, 0.69, 0.73, 1)
+roughness = 1.0
+
+[node name="Finn" type="MeshInstance3D"]
+material_override = SubResource("StandardMaterial3D_reference")
+cast_shadow = 0
+mesh = ExtResource("1_human")
+script = ExtResource("2_finn")

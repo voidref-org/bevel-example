@@ -1,0 +1,151 @@
+[gd_scene format=4 uid="uid://b1xeu2l6l222l"]
+
+[ext_resource type="Script" uid="uid://cf7kfedq7b0jg" path="res://components/door/door.gd" id="1"]
+[ext_resource type="Material" uid="uid://deecyaqpxgb8o" path="res://addons/bevel/assets/materials/prototype/basic/128x128/amber_checker.tres" id="1_4ul54"]
+[ext_resource type="Material" uid="uid://b6woliirpvv7x" path="res://addons/bevel/assets/materials/prototype/basic/128x128/neutral_checker.tres" id="2_6agv2"]
+[ext_resource type="Script" uid="uid://b5iu43e5akkyx" path="res://addons/bevel/src/physics/settings/inherited.gd" id="4_4ul54"]
+[ext_resource type="Script" uid="uid://2apdupjjnspo" path="res://addons/bevel/src/geometry/bevel_mesh_settings.gd" id="5_363kk"]
+[ext_resource type="Script" uid="uid://dtl2kq22sivn4" path="res://addons/bevel/src/geometry/bevel_visuals_settings.gd" id="6_p4e65"]
+[ext_resource type="Script" uid="uid://cuthspjreaacq" path="res://addons/bevel/src/geometry/bevel_geometry.gd" id="7_605cj"]
+[ext_resource type="Script" uid="uid://dk57vfbcm26gq" path="res://addons/bevel/src/physics/bevel_collision_artifact.gd" id="8_6wd7r"]
+[ext_resource type="Script" uid="uid://b8clna868cak3" path="res://addons/bevel/src/geometry/bevel_mesh_runtime.gd" id="9_4qk5u"]
+[ext_resource type="Script" uid="uid://ncvqpjwf0llo" path="res://components/interaction/interaction.gd" id="interaction"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_363kk"]
+lightmap_size_hint = Vector2i(70, 78)
+_surfaces = [{
+"aabb": AABB(-0.5, 0, -0.0625, 1.5, 2.5, 0.125),
+"attribute_data": PackedByteArray("AAAAAAAAAABYfAU/IQ3SOwAAQEAAAKBA4yt+P/mWLz8AAAAAAACgQFh8BT/5li8/AABAQAAAAADjK34/IQ3SOwAAAAAAAKBAUAf1PvmWLz8AAEBAAAAAAKEO6jshDdI7AAAAAAAAAABQB/U+IQ3SOwAAQEAAAKBAoQ7qO/mWLz8AAAAAAAAAvlAH9T7mW34/AABAQAAAAD6hDuo73/JtPwAAAAAAAAA+UAf1Pt/ybT8AAEBAAAAAvqEO6jvmW34/AAAAvgAAAAA7qEM/nthJPwAAAD4AAKBAoQ7qO5dvOT8AAAA+AAAAADuoQz+Xbzk/AAAAvgAAoEChDuo7nthJPwAAQEAAAAC+4yt+P+Zbfj8AAAAAAAAAPlh8BT/f8m0/AABAQAAAAD7jK34/3/JtPwAAAAAAAAC+WHwFP+Zbfj8AAAC+AACgQCVJUj9CGmQ/AAAAPgAAAAA7qIM9O7FTPwAAAD4AAKBAJUlSPzuxUz8AAAC+AAAAADuogz1CGmQ/"),
+"format": 34359742519,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMABAAFAAYABQAEAAcACAAJAAoACQAIAAsADAANAA4ADQAMAA8AEAARABIAEQAQABMAFAAVABYAFQAUABcA"),
+"material": ExtResource("1_4ul54"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAvwAAAAAAAIC9AACAPwAAIEAAAIC9AAAAvwAAIEAAAIC9AACAPwAAAAAAAIC9AAAAvwAAIEAAAIA9AACAPwAAAAAAAIA9AAAAvwAAAAAAAIA9AACAPwAAIEAAAIA9AAAAvwAAAAAAAIA9AACAPwAAAAAAAIC9AAAAvwAAAAAAAIC9AACAPwAAAAAAAIA9AACAPwAAAAAAAIA9AACAPwAAIEAAAIC9AACAPwAAAAAAAIC9AACAPwAAIEAAAIA9AACAPwAAIEAAAIA9AAAAvwAAIEAAAIC9AACAPwAAIEAAAIC9AAAAvwAAIEAAAIA9AAAAvwAAIEAAAIA9AAAAvwAAAAAAAIC9AAAAvwAAIEAAAIC9AAAAvwAAAAAAAIA9//////9/AID//////38AgP//////fwCA//////9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgACAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+///8AgP9//7///wCA/3//v///AID/f/+///8AgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwAAAID/f/+/AAAAgP9//78AAACA/3//vwAAAID/f/+/")
+}]
+
+[sub_resource type="Resource" id="Resource_al5mp"]
+resource_local_to_scene = true
+script = ExtResource("4_4ul54")
+
+[sub_resource type="Resource" id="Resource_7ih2m"]
+resource_local_to_scene = true
+script = ExtResource("6_p4e65")
+gi_mode = 2
+gi_mode_override = true
+
+[sub_resource type="Resource" id="Resource_83oj0"]
+resource_local_to_scene = true
+script = ExtResource("5_363kk")
+physics_settings = SubResource("Resource_al5mp")
+visuals_settings = SubResource("Resource_7ih2m")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0gde"]
+albedo_color = Color(0.65, 0.65, 0.65, 1)
+roughness = 0.8
+
+[sub_resource type="Resource" id="Resource_bvcgr"]
+resource_local_to_scene = true
+script = ExtResource("7_605cj")
+vertex_ids = PackedInt64Array(1, 2, 3, 4, 5, 6, 7, 8)
+positions = PackedVector3Array(-0.5, 0, -0.0625, 1, 0, -0.0625, 1, 2.5, -0.0625, -0.5, 2.5, -0.0625, -0.5, 0, 0.0625, 1, 0, 0.0625, 1, 2.5, 0.0625, -0.5, 2.5, 0.0625)
+faces = PackedInt64Array(1, 1, 2, 5, 3, 9, 4, 13, 5, 17, 6, 21)
+half_edges = PackedInt64Array(1, 4, 1, 2, 17, 2, 3, 1, 3, 13, 3, 2, 1, 4, 9, 4, 1, 1, 1, 21, 5, 5, 2, 6, 11, 6, 6, 2, 7, 15, 7, 7, 2, 8, 19, 8, 8, 2, 5, 23, 9, 1, 3, 10, 3, 10, 2, 3, 11, 16, 11, 6, 3, 12, 5, 12, 5, 3, 9, 22, 13, 2, 4, 14, 2, 14, 3, 4, 15, 20, 15, 7, 4, 16, 6, 16, 6, 4, 13, 10, 17, 3, 5, 18, 1, 18, 4, 5, 19, 24, 19, 8, 5, 20, 7, 20, 7, 5, 17, 14, 21, 4, 6, 22, 4, 22, 1, 6, 23, 12, 23, 5, 6, 24, 8, 24, 8, 6, 21, 18)
+corner_uvs = PackedVector2Array(0, 2.5, 1.5, 2.5, 1.5, 0, 0, 0, 0, 0, 1.5, 0, 1.5, 2.5, 0, 2.5, 0, 0.0625, 1.5, 0.0625, 1.5, -0.0625, 0, -0.0625, 0.0625, 0, 0.0625, 2.5, -0.0625, 2.5, -0.0625, 0, 1.5, 0.0625, 0, 0.0625, 0, -0.0625, 1.5, -0.0625, 0.0625, 2.5, 0.0625, 0, -0.0625, 0, -0.0625, 2.5)
+face_densities = PackedFloat32Array(0, 0, 0, 0, 0, 0)
+face_uv_locks = PackedByteArray("AAAAAAAA")
+face_uv_normalized = PackedByteArray("AAAAAAAA")
+face_hotspot_patches = PackedInt64Array(-1, -1, -1, -1, -1, -1)
+face_tags = PackedStringArray("", "", "", "", "", "")
+surface_materials = [{
+"material": SubResource("StandardMaterial3D_g0gde"),
+"material_path": "",
+"name": ""
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("2_6agv2"),
+"material_path": "res://addons/bevel/assets/materials/prototype/basic/128x128/neutral_checker.tres",
+"material_uid": "uid://b6woliirpvv7x",
+"name": "neutral_checker",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(128, 128)
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("1_4ul54"),
+"material_path": "res://addons/bevel/assets/materials/prototype/basic/128x128/amber_checker.tres",
+"material_uid": "uid://deecyaqpxgb8o",
+"name": "amber_checker",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(128, 128)
+}]
+face_materials = PackedInt32Array(2, 2, 2, 2, 2, 2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4ul54"]
+points = PackedVector3Array(-0.5, 0, -0.0625, -0.5, 0, 0.0625, -0.5, 2.5, -0.0625, -0.5, 2.5, 0.0625, 1, 0, -0.0625, 1, 0, 0.0625, 1, 2.5, -0.0625, 1, 2.5, 0.0625)
+
+[sub_resource type="Resource" id="Resource_363kk"]
+script = ExtResource("8_6wd7r")
+shapes = Array[Shape3D]([SubResource("ConvexPolygonShape3D_4ul54")])
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)])
+generator_version = 5
+source_identity = "0e28569fbe191b6b"
+settings_identity = "6b89752d7a25c260"
+effective_strategy = 2
+status = 1
+triangle_points = PackedVector3Array(-0.5, 0, -0.0625, -0.5, 0, 0.0625, -0.5, 2.5, 0.0625, -0.5, 0, -0.0625, -0.5, 2.5, -0.0625, 1, 2.5, -0.0625, -0.5, 0, -0.0625, -0.5, 2.5, 0.0625, -0.5, 2.5, -0.0625, -0.5, 0, -0.0625, 1, 0, -0.0625, -0.5, 0, 0.0625, -0.5, 0, -0.0625, 1, 2.5, -0.0625, 1, 0, -0.0625, -0.5, 0, 0.0625, 1, 0, -0.0625, 1, 0, 0.0625, -0.5, 0, 0.0625, 1, 0, 0.0625, -0.5, 2.5, 0.0625, -0.5, 2.5, -0.0625, -0.5, 2.5, 0.0625, 1, 2.5, 0.0625, -0.5, 2.5, -0.0625, 1, 2.5, 0.0625, 1, 2.5, -0.0625, -0.5, 2.5, 0.0625, 1, 0, 0.0625, 1, 2.5, 0.0625, 1, 0, -0.0625, 1, 2.5, -0.0625, 1, 0, 0.0625, 1, 0, 0.0625, 1, 2.5, -0.0625, 1, 2.5, 0.0625)
+triangle_source_faces = PackedInt64Array(6, 1, 6, 3, 1, 3, 2, 5, 5, 2, 4, 4)
+triangle_render_surfaces = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+triangle_shapes = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p4e65"]
+points = PackedVector3Array(-0.5, 0, -0.0625, -0.5, 0, 0.0625, -0.5, 2.5, -0.0625, -0.5, 2.5, 0.0625, 1, 0, -0.0625, 1, 0, 0.0625, 1, 2.5, -0.0625, 1, 2.5, 0.0625)
+
+[sub_resource type="Resource" id="Resource_605cj"]
+script = ExtResource("8_6wd7r")
+shapes = Array[Shape3D]([SubResource("ConvexPolygonShape3D_p4e65")])
+transforms = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)])
+generator_version = 5
+alternate = SubResource("Resource_363kk")
+source_identity = "0e28569fbe191b6b"
+settings_identity = "b8d398e9aec9f5e2"
+effective_strategy = 2
+status = 1
+triangle_points = PackedVector3Array(-0.5, 0, -0.0625, -0.5, 0, 0.0625, -0.5, 2.5, 0.0625, -0.5, 0, -0.0625, -0.5, 2.5, -0.0625, 1, 2.5, -0.0625, -0.5, 0, -0.0625, -0.5, 2.5, 0.0625, -0.5, 2.5, -0.0625, -0.5, 0, -0.0625, 1, 0, -0.0625, -0.5, 0, 0.0625, -0.5, 0, -0.0625, 1, 2.5, -0.0625, 1, 0, -0.0625, -0.5, 0, 0.0625, 1, 0, -0.0625, 1, 0, 0.0625, -0.5, 0, 0.0625, 1, 0, 0.0625, -0.5, 2.5, 0.0625, -0.5, 2.5, -0.0625, -0.5, 2.5, 0.0625, 1, 2.5, 0.0625, -0.5, 2.5, -0.0625, 1, 2.5, 0.0625, 1, 2.5, -0.0625, -0.5, 2.5, 0.0625, 1, 0, 0.0625, 1, 2.5, 0.0625, 1, 0, -0.0625, 1, 2.5, -0.0625, 1, 0, 0.0625, 1, 0, 0.0625, 1, 2.5, -0.0625, 1, 2.5, 0.0625)
+triangle_source_faces = PackedInt64Array(6, 1, 6, 3, 1, 3, 2, 5, 5, 2, 4, 4)
+triangle_render_surfaces = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+triangle_shapes = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="Resource" id="Resource_4ul54"]
+resource_local_to_scene = true
+script = ExtResource("6_p4e65")
+gi_mode_override = true
+
+[node name="Door" type="StaticBody3D" unique_id=1506869473]
+
+[node name="Visuals" type="Node3D" parent="." unique_id=199164805]
+metadata/_bevel_layer_color = Color(0.49, 0.71, 0.94, 1)
+
+[node name="Box" type="MeshInstance3D" parent="Visuals" unique_id=2096202572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+gi_mode = 2
+mesh = SubResource("ArrayMesh_363kk")
+metadata/bevel_settings = SubResource("Resource_83oj0")
+metadata/_bevel_geometry = SubResource("Resource_bvcgr")
+metadata/_bevel_collision = SubResource("Resource_605cj")
+metadata/_bevel_applied_mode_visuals = {
+"gi_mode": [2, false]
+}
+metadata/_bevel_visuals_baseline = SubResource("Resource_4ul54")
+
+[node name="BevelRuntime" type="Node3D" parent="Visuals/Box" unique_id=1298718383]
+script = ExtResource("9_4qk5u")
+
+[node name="Interaction" type="Node" parent="." unique_id=2089039497]
+script = ExtResource("interaction")
+
+[node name="Door" type="Node" parent="." unique_id=1968250535 node_paths=PackedStringArray("interaction", "hinge")]
+script = ExtResource("1")
+interaction = NodePath("../Interaction")
+hinge = NodePath("..")

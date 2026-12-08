@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://beavvvhcvjuys"]
+
+[ext_resource type="Texture2D" uid="uid://ce3nlee51if48" path="res://assets/materials/glass/roughness.jpg" id="1"]
+
+[resource]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.94, 0.97, 1, 0.22)
+roughness = 0.6
+roughness_texture = ExtResource("1")
+metadata/source = "https://cc0materials.com/materials/old-dirty-rusty-glass"
+metadata/license = "CC0-1.0"

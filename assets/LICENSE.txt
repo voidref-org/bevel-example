@@ -1,0 +1,28 @@
+Third-Party Assets License Notice
+
+All third-party assets listed below are licensed under Creative Commons
+CC0 1.0 Universal (Public Domain Dedication):
+https://creativecommons.org/publicdomain/zero/1.0/
+
+HDRI Environment:
+- clarens_midday_2k.hdr (Clarens Midday by Poly Haven)
+  Source: https://polyhaven.com/a/clarens_midday
+
+PBR Materials and Textures:
+- materials/brown_mud_02/ (Brown Mud 02 by Poly Haven)
+  Source: https://polyhaven.com/a/brown_mud_02
+- materials/fence/ (Fence003 by ambientCG)
+  Source: https://ambientcg.com/view?id=Fence003
+- materials/glass/roughness.jpg (Old Dirty Rusty Glass by CC0 Materials)
+  Source: https://cc0materials.com/materials/old-dirty-rusty-glass
+- materials/paper/ (Paper005 by ambientCG)
+  Source: https://ambientcg.com/view?id=Paper005
+
+3D Models:
+- models/human/ (Human Basemeshes by pistachio)
+  Source: https://opengameart.org/content/human-basemeshes
+  Adapted as static meshes with a 1.80 m height and floor-level origin.
+
+This notice applies only to the third-party assets listed above. Project
+scripts and scenes are licensed under ../LICENSE, and the Bevel Demo addon
+in addons/bevel/ is governed by addons/bevel/LICENSE.

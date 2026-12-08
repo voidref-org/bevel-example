@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" script_class="BevelStandardMaterial3D" format=3 uid="uid://dg3nnmi8ov3mp"]
+
+[ext_resource type="Texture2D" uid="uid://ckimr6p4y1xuv" path="res://assets/materials/fence/albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://btr8eiaqnxf87" path="res://assets/materials/fence/normal.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cmp3kikykpt17" path="res://assets/materials/fence/orm.png" id="3"]
+[ext_resource type="Script" uid="uid://8wfoobt682i3" path="res://addons/bevel/src/materials/types/bevel_standard_material_3d.gd" id="bevel_standard_material_3d"]
+
+[resource]
+resource_name = "Chain-Link Fence"
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1")
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("2")
+script = ExtResource("bevel_standard_material_3d")
+density_override_enabled = true
+density_override = 1024.0
+metadata/source = "https://ambientcg.com/view?id=Fence003"
+metadata/license = "CC0-1.0"

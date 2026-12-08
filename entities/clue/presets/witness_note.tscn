@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://entities/clue/clue.tscn" id="1"]
+
+[node name="WitnessNote" instance=ExtResource("1")]
+
+[node name="Clue" parent="." index="3"]
+clue_id = "witness_note"
+title = "Shift log"
+description = "Barista shift log, 23:30: 'Heard the back door click shut and boots on the roof ladder. Locked storage before leaving.'"

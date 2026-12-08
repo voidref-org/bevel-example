@@ -1,0 +1,113 @@
+[gd_scene format=4 uid="uid://0cw47t80fr1a"]
+
+[ext_resource type="PackedScene" uid="uid://b5j6cf1re84gc" path="res://entities/clue/clue.tscn" id="1"]
+[ext_resource type="Material" path="res://assets/materials/paper.tres" id="2_b8n1j"]
+[ext_resource type="Script" uid="uid://b5iu43e5akkyx" path="res://addons/bevel/src/physics/settings/inherited.gd" id="3_vpit4"]
+[ext_resource type="Script" uid="uid://2apdupjjnspo" path="res://addons/bevel/src/geometry/bevel_mesh_settings.gd" id="4_b8n1j"]
+[ext_resource type="Script" uid="uid://dtl2kq22sivn4" path="res://addons/bevel/src/geometry/bevel_visuals_settings.gd" id="5_ephkb"]
+[ext_resource type="Script" uid="uid://cuthspjreaacq" path="res://addons/bevel/src/geometry/bevel_geometry.gd" id="6_bcuth"]
+[ext_resource type="Material" path="res://assets/materials/brown_mud_02.tres" id="7_4imjv"]
+[ext_resource type="Material" uid="uid://b6woliirpvv7x" path="res://addons/bevel/assets/materials/prototype/basic/128x128/neutral_checker.tres" id="8_41k6r"]
+[ext_resource type="Material" path="res://addons/bevel/assets/materials/prototype/basic/16x16/neutral_checker.tres" id="9_14xx4"]
+[ext_resource type="Material" path="res://assets/materials/emissive.tres" id="11_ephkb"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_bcuth"]
+lightmap_size_hint = Vector2i(10, 6)
+_surfaces = [{
+"aabb": AABB(-0.125, 0, -0.125, 0.1875, 1e-05, 0.3125),
+"attribute_data": PackedByteArray("AADAPAAAID3NzEw9q6qqPQAAwLwAACC9MzNzP6uqaj8AAMC8AAAgPc3MTD2rqmo/AADAPAAAIL0zM3M/q6qqPQ=="),
+"format": 34359742519,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMA"),
+"material": ExtResource("2_b8n1j"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AACAPQAAAAAAAAC+AAAAvgAAAAAAAEA+AAAAvgAAAAAAAAC+AACAPQAAAAAAAEA+AID//////z8AgP//////PwCA//////8/AID//////z8=")
+}]
+
+[sub_resource type="Resource" id="Resource_hnmtr"]
+resource_local_to_scene = true
+script = ExtResource("3_vpit4")
+
+[sub_resource type="Resource" id="Resource_0faas"]
+resource_local_to_scene = true
+script = ExtResource("5_ephkb")
+
+[sub_resource type="Resource" id="Resource_cbxf6"]
+resource_local_to_scene = true
+script = ExtResource("4_b8n1j")
+physics_settings = SubResource("Resource_hnmtr")
+visuals_settings = SubResource("Resource_0faas")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bi7y6"]
+albedo_color = Color(0.65, 0.65, 0.65, 1)
+roughness = 0.8
+
+[sub_resource type="Resource" id="Resource_i22ke"]
+resource_local_to_scene = true
+script = ExtResource("6_bcuth")
+vertex_ids = PackedInt64Array(1, 2, 3, 4)
+positions = PackedVector3Array(-0.125, 0, -0.125, -0.125, 0, 0.1875, 0.0625, 0, 0.1875, 0.0625, 0, -0.125)
+faces = PackedInt64Array(1, 1)
+half_edges = PackedInt64Array(1, 1, 1, 2, 0, 2, 2, 1, 3, 0, 3, 3, 1, 4, 0, 4, 4, 1, 1, 0)
+corner_uvs = PackedVector2Array(-0.09375, 0.15625, -0.09375, -0.15625, 0.09375, -0.15625, 0.09375, 0.15625)
+face_densities = PackedFloat32Array(0)
+face_uv_locks = PackedByteArray("AA==")
+face_uv_normalized = PackedByteArray("AA==")
+face_hotspot_patches = PackedInt64Array(-1)
+face_tags = PackedStringArray("")
+surface_materials = [{
+"material": SubResource("StandardMaterial3D_bi7y6"),
+"material_path": "",
+"name": ""
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("7_4imjv"),
+"material_path": "res://assets/materials/brown_mud_02.tres",
+"material_uid": "",
+"name": "Brown Mud 02",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(1024, 1024)
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("8_41k6r"),
+"material_path": "res://addons/bevel/assets/materials/prototype/basic/128x128/neutral_checker.tres",
+"material_uid": "uid://b6woliirpvv7x",
+"name": "neutral_checker",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(128, 128)
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("9_14xx4"),
+"material_path": "res://addons/bevel/assets/materials/prototype/basic/16x16/neutral_checker.tres",
+"material_uid": "",
+"name": "neutral_checker",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(16, 16)
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("11_ephkb"),
+"material_path": "res://assets/materials/emissive.tres",
+"material_uid": "",
+"name": "Emissive",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(256, 256)
+}, {
+"default_projection": "world_aligned",
+"material": ExtResource("2_b8n1j"),
+"material_path": "res://assets/materials/paper.tres",
+"material_uid": "",
+"name": "Paper",
+"pixels_per_meter": 256.0,
+"texture_size_px": Vector2i(1024, 1024)
+}]
+face_materials = PackedInt32Array(5)
+
+[node name="Receipt" unique_id=1057201392 instance=ExtResource("1")]
+
+[node name="Face" parent="Visuals" parent_id_path=PackedInt32Array(1141605999) index="0" unique_id=1588412424]
+gi_mode = 2
+mesh = SubResource("ArrayMesh_bcuth")
+metadata/bevel_settings = SubResource("Resource_cbxf6")
+metadata/_bevel_geometry = SubResource("Resource_i22ke")

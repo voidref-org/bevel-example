@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bcqwg37nwmleh"]
+
+[ext_resource type="Texture2D" uid="uid://gkq27lwpn84e" path="res://addons/bevel/assets/textures/prototype/basic/16x16/amber_checker.png" id="1_r15vl"]
+
+[resource]
+resource_name = "amber_checker"
+albedo_texture = ExtResource("1_r15vl")
+uv1_triplanar = false
+texture_filter = 2

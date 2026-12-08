@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/basic/16x16/cyan_checker.png" id="1_b4er8"]
+
+[resource]
+resource_name = "cyan_checker"
+albedo_texture = ExtResource("1_b4er8")
+uv1_triplanar = false
+texture_filter = 2

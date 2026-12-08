@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6335mi78nuqk"]
+
+[ext_resource type="Texture2D" uid="uid://dg2scvo6vhywk" path="res://addons/bevel/assets/textures/prototype/basic/128x128/red_checker.png" id="1_dhafj"]
+
+[resource]
+resource_name = "red_checker"
+albedo_texture = ExtResource("1_dhafj")
+texture_filter = 2

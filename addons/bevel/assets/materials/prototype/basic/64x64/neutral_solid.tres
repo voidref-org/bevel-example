@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://by4etfuelbm16"]
+
+[ext_resource type="Texture2D" uid="uid://bxsqwtphjcrwt" path="res://addons/bevel/assets/textures/prototype/basic/64x64/neutral_solid.png" id="1_yioca"]
+
+[resource]
+resource_name = "neutral_solid"
+albedo_texture = ExtResource("1_yioca")
+texture_filter = 2

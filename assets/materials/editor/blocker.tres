@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://rhpv3earf5pd"]
+
+[ext_resource type="Texture2D" uid="uid://bjub48td16qkc" path="res://addons/bevel/assets/textures/prototype/special/64x64/trigger.png" id="1_jx75b"]
+
+[resource]
+transparency = 1
+albedo_color = Color(0.9038975, 0, 0.18471187, 0.39215687)
+albedo_texture = ExtResource("1_jx75b")

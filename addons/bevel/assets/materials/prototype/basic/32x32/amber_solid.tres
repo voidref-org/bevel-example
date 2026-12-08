@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/basic/32x32/amber_solid.png" id="1_xrqnl"]
+
+[resource]
+resource_name = "amber_solid"
+albedo_texture = ExtResource("1_xrqnl")
+uv1_triplanar = false
+texture_filter = 2

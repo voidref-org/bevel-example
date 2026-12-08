@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/basic/16x16/purple_grid.png" id="1_j54kj"]
+
+[resource]
+resource_name = "purple_grid"
+albedo_texture = ExtResource("1_j54kj")
+uv1_triplanar = false
+texture_filter = 2

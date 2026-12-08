@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://br4xqfcrpcwlq"]
+
+[ext_resource type="Shader" uid="uid://cc3ps34jor4ef" path="res://addons/bevel/assets/shaders/utility/missing_texture_preview.gdshader" id="1_xia65"]
+[ext_resource type="Texture2D" uid="uid://clebmpgl553dn" path="res://addons/bevel/assets/textures/utility/unassigned_face_back_red_black.png" id="2_7f8cb"]
+[ext_resource type="Texture2D" uid="uid://d2wbcmxtlg10y" path="res://addons/bevel/assets/textures/utility/unassigned_face_front_purple_black.png" id="3_ung82"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xia65")
+shader_parameter/front_texture = ExtResource("3_ung82")
+shader_parameter/back_texture = ExtResource("2_7f8cb")
+shader_parameter/tiles_per_meter = 1.0

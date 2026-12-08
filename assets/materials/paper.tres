@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://kw1rxai0xyvn"]
+
+[ext_resource type="Texture2D" uid="uid://d4ip5h7hhcdb" path="res://assets/materials/paper/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" uid="uid://y47xa6o5mp2h" path="res://assets/materials/paper/normal.jpg" id="2"]
+[ext_resource type="Texture2D" uid="uid://d13tiow7w7s4w" path="res://assets/materials/paper/roughness.jpg" id="3"]
+
+[resource]
+resource_name = "Paper"
+albedo_texture = ExtResource("1")
+roughness_texture = ExtResource("3")
+normal_enabled = true
+normal_texture = ExtResource("2")
+metadata/source = "https://ambientcg.com/view?id=Paper005"
+metadata/license = "CC0-1.0"

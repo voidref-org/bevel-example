@@ -1,0 +1,25 @@
+[gd_resource type="BevelMaterialLibrary" format=3 uid="uid://cm8nf5navo21t"]
+
+[sub_resource type="BevelMaterialLibraryCategory" id="Category_basic_16"]
+display_name = "Basic / 16px"
+path = "basic/16x16"
+
+[sub_resource type="BevelMaterialLibraryCategory" id="Category_basic_32"]
+display_name = "Basic / 32px"
+path = "basic/32x32"
+
+[sub_resource type="BevelMaterialLibraryCategory" id="Category_basic_64"]
+display_name = "Basic / 64px"
+path = "basic/64x64"
+
+[sub_resource type="BevelMaterialLibraryCategory" id="Category_basic_128"]
+display_name = "Basic / 128px"
+path = "basic/128x128"
+
+[sub_resource type="BevelMaterialLibraryCategory" id="Category_special_64"]
+display_name = "Special / 64px"
+path = "special/64x64"
+
+[resource]
+display_name = "Prototype Materials"
+categories = Array[BevelMaterialLibraryCategory]([SubResource("Category_basic_16"), SubResource("Category_basic_32"), SubResource("Category_basic_64"), SubResource("Category_basic_128"), SubResource("Category_special_64")])

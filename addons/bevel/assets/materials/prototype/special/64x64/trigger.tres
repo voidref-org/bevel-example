@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/special/64x64/trigger.png" id="1_hgt7v"]
+
+[resource]
+resource_name = "trigger"
+albedo_texture = ExtResource("1_hgt7v")
+uv1_triplanar = false
+texture_filter = 2

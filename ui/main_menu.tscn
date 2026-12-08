@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu.gd" id="1"]
+
+[sub_resource type="StyleBoxEmpty" id="Plain"]
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.19, 0.19, 0.18, 1)
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.76, 1)
+
+[sub_resource type="Theme" id="Theme"]
+default_font_size = 20
+Button/colors/font_color = Color(0.8, 0.8, 0.76, 1)
+Button/colors/font_hover_color = Color(1, 1, 0.96, 1)
+Button/colors/font_focus_color = Color(1, 1, 0.96, 1)
+Button/colors/font_pressed_color = Color(1, 1, 0.96, 1)
+Button/styles/normal = SubResource("Plain")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Hover")
+Button/styles/focus = SubResource("Focus")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme")
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.09, 0.085, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.9, 1)
+theme_override_font_sizes/font_size = 42
+text = "Last Order"
+
+[node name="Space" type="Control" parent="Center/Menu"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Play" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Play"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Center/Menu"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Quit"
+alignment = 0
+
+[connection signal="pressed" from="Center/Menu/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Center/Menu/Quit" to="." method="_on_quit_pressed"]

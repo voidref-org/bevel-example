@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BevelMeshSettings" format=3 uid="uid://cahtknj67d3lk"]
+
+[ext_resource type="Script" uid="uid://jxt4q2ifl060" path="res://addons/bevel/src/geometry/bevel_instance_visuals_settings.gd" id="1_j342b"]
+[ext_resource type="Material" uid="uid://rhpv3earf5pd" path="res://assets/materials/editor/blocker.tres" id="1_uh2vp"]
+[ext_resource type="Script" uid="uid://b5iu43e5akkyx" path="res://addons/bevel/src/physics/settings/inherited.gd" id="2_j342b"]
+[ext_resource type="Script" uid="uid://2apdupjjnspo" path="res://addons/bevel/src/geometry/bevel_mesh_settings.gd" id="3_uh2vp"]
+[ext_resource type="Script" uid="uid://dtl2kq22sivn4" path="res://addons/bevel/src/geometry/bevel_visuals_settings.gd" id="4_1h5dm"]
+
+[sub_resource type="Resource" id="Resource_xcy2n"]
+script = ExtResource("1_j342b")
+material_override = ExtResource("1_uh2vp")
+material_override_override = true
+metadata/_custom_type_script = "uid://jxt4q2ifl060"
+
+[sub_resource type="Resource" id="Resource_f7100"]
+resource_local_to_scene = true
+script = ExtResource("2_j342b")
+
+[sub_resource type="Resource" id="Resource_fvuat"]
+resource_local_to_scene = true
+script = ExtResource("4_1h5dm")
+visible = false
+gi_mode = 0
+visible_override = true
+gi_mode_override = true
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("3_uh2vp")
+physics_settings = SubResource("Resource_f7100")
+visuals_settings = SubResource("Resource_fvuat")
+editor_visuals_settings = SubResource("Resource_xcy2n")

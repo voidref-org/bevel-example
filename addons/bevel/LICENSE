@@ -1,0 +1,136 @@
+Bevel Demo License
+Version 1.0
+
+Copyright (c) 2026 Vadim Melnikov. All rights reserved.
+
+This agreement governs the official Bevel Demo editor, runtime libraries,
+accompanying assets, and documentation (the "Demo"). Vadim Melnikov is the
+licensor ("Licensor"). By installing or using the Demo, you accept this agreement.
+If you do not agree, do not install or use the Demo.
+
+1. Free license grant
+
+When you lawfully download or otherwise obtain an official copy of the Demo
+from Licensor or an authorized distributor, Licensor grants you a non-exclusive,
+worldwide, royalty-free, perpetual license to install and use that version of
+the Demo, without payment, in unlimited personal and commercial projects,
+including client work. No purchase, activation, or paid developer seat is
+required to use the Demo. Each developer may obtain and use their own free copy.
+This grant applies only to the Demo; it does not license the full paid edition.
+
+2. Demo limits and your content
+
+The Demo editor limits Bevel authoring to 128 source polygon faces per scene.
+You may not bypass or remove its limitations. Saving, loading, and running your
+content do not require purchasing the full edition.
+
+Licensor claims no ownership of your original content, including geometry,
+meshes, scenes, games, and other project assets. You may use, modify, sell,
+and distribute that content for personal or commercial purposes without
+royalties or required Bevel branding. Third-party content retains its own terms.
+
+3. Runtime redistribution
+
+You may reproduce and distribute the compiled Demo runtime libraries and assets
+necessary to run your games or applications, solely as integrated parts of those
+products, commercially or free of charge, without royalties or per-copy fees.
+Recipients may install, copy, and run those components as part of your product
+without a Bevel purchase. Include this license and applicable third-party notices
+in accompanying legal notices. Recipients may not extract or reuse the components
+in other products under this redistribution grant.
+
+This permission does not include distributing the editor, or distributing the
+runtime as a standalone package, SDK, asset pack, plugin, or reusable development
+tool. Developers receiving your source project may obtain the Demo separately.
+
+4. Restrictions and third-party components
+
+Except as permitted above or by mandatory applicable law, you may not redistribute,
+sell, sublicense, rent, lend, modify, decompile, disassemble, reverse engineer, or
+attempt to derive source code from the Demo, or remove its license or copyright
+notices. Reasonable backup copies are permitted. Licensor retains all rights not
+expressly granted. No source-code access or trademark rights are granted.
+
+Third-party components retain their own licenses, which take precedence for those
+components. Preserve their applicable copyright, attribution, and license notices.
+
+5. Updates and termination
+
+The license does not expire for the obtained version while you comply with this
+agreement. No updates, maintenance, or support are promised. Licensor may terminate
+this license if you materially breach it and fail to remedy the breach within
+30 days after receiving notice. On termination, stop using and distributing the
+Demo and delete your copies, except copies required by law. Your ownership of
+content and runtime permissions for products lawfully distributed before
+termination survive, as do restrictions, warranty, and liability provisions.
+
+6. Warranty, liability, and mandatory rights
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE DEMO IS PROVIDED "AS IS"
+AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+LICENSOR DOES NOT WARRANT UNINTERRUPTED OR ERROR-FREE USE AND IS NOT LIABLE FOR
+INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOSS OF
+PROFITS, DATA, OR BUSINESS ARISING FROM USE OF THE DEMO.
+
+Nothing in this agreement excludes or limits mandatory consumer rights, statutory
+warranties, permitted interoperability activities, or other rights or liabilities
+that cannot lawfully be excluded or limited. If a provision is unenforceable,
+the remaining provisions continue to apply to the extent permitted by law.
+
+Third-party notices
+===================
+
+Godot Engine
+------------
+
+Godot editor icons and native physics property descriptions used by Bevel are
+copied from Godot Engine.
+
+Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Tabler Icons
+------------
+
+Bevel includes icons from Tabler Icons.
+
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

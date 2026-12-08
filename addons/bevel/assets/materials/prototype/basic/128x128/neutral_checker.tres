@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b6woliirpvv7x"]
+
+[ext_resource type="Texture2D" uid="uid://bm2fm71k410wh" path="res://addons/bevel/assets/textures/prototype/basic/128x128/neutral_checker.png" id="1_vvkf4"]
+
+[resource]
+resource_name = "neutral_checker"
+albedo_texture = ExtResource("1_vvkf4")
+texture_filter = 2

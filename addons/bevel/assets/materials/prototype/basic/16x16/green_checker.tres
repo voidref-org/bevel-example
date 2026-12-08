@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/basic/16x16/green_checker.png" id="1_uibb2"]
+
+[resource]
+resource_name = "green_checker"
+albedo_texture = ExtResource("1_uibb2")
+uv1_triplanar = false
+texture_filter = 2

@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="2"]
+
+[ext_resource type="Script" path="res://components/interaction/interactor.gd" id="interactor"]
+[ext_resource type="Script" path="res://components/evidence/journal.gd" id="journal"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.3
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Capsule")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 1.65, 0)
+current = true
+
+[node name="InteractionRay" type="RayCast3D" parent="Camera3D" node_paths=PackedStringArray("journal", "body")]
+script = ExtResource("interactor")
+journal = NodePath("../../Journal")
+body = NodePath("../..")
+target_position = Vector3(0, 0, -3)
+
+[node name="HUD" parent="." instance=ExtResource("2")]
+
+[node name="Journal" type="Node" parent="."]
+script = ExtResource("journal")
+
+[connection signal="prompt_changed" from="Camera3D/InteractionRay" to="HUD" method="set_prompt"]
+[connection signal="inspected" from="Journal" to="HUD" method="show_clue"]
+[connection signal="state_changed" from="Journal" to="HUD" method="update_status"]

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://de00m8i0j2r57"
+path="res://.godot/imported/human_male.obj-979a7724f8127cacf2dfff4d85cf7b68.mesh"
+
+[deps]
+
+files=["res://.godot/imported/human_male.obj-979a7724f8127cacf2dfff4d85cf7b68.mesh"]
+
+source_file="res://assets/models/human/human_male.obj"
+dest_files=["res://.godot/imported/human_male.obj-979a7724f8127cacf2dfff4d85cf7b68.mesh", "res://.godot/imported/human_male.obj-979a7724f8127cacf2dfff4d85cf7b68.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

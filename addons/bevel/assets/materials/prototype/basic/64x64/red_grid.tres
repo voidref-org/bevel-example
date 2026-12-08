@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/bevel/assets/textures/prototype/basic/64x64/red_grid.png" id="1_vrm0l"]
+
+[resource]
+resource_name = "red_grid"
+albedo_texture = ExtResource("1_vrm0l")
+uv1_triplanar = false
+texture_filter = 2
