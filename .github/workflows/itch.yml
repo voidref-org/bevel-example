@@ -1,0 +1,143 @@
+name: Publish Last Order
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_EDITOR_SHA256: cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4
+  GODOT_TEMPLATES_SHA256: f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011
+  BUTLER_VERSION: 15.32.0
+  BUTLER_SHA256: 2335971394ef6596f95ded0833e85ee28755e13761716ef4c91d6b11f69162f5
+  ITCH_PROJECT: voidref/last-order-bevel-example
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Godot and export templates
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          release="${GODOT_VERSION}-stable"
+          base="https://github.com/godotengine/godot-builds/releases/download/$release"
+          editor="Godot_v${release}_linux.x86_64"
+          templates="Godot_v${release}_export_templates.tpz"
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+
+          curl --fail --silent --show-error --location --retry 3 "$base/$editor.zip" -o "$editor.zip"
+          curl --fail --silent --show-error --location --retry 3 "$base/$templates" -o "$templates"
+          printf '%s  %s\n' "$GODOT_EDITOR_SHA256" "$editor.zip" "$GODOT_TEMPLATES_SHA256" "$templates" |
+            sha256sum --check
+
+          unzip -q "$editor.zip"
+          mkdir -p "$RUNNER_TEMP/bin" "$template_dir"
+          install -m 755 "$editor" "$RUNNER_TEMP/bin/godot"
+          unzip -jq "$templates" \
+            templates/linux_release.x86_64 \
+            templates/windows_release_x86_64.exe \
+            templates/web_nothreads_release.zip \
+            templates/version.txt \
+            -d "$template_dir"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Import, export, and verify
+        shell: bash
+        run: |
+          run_godot() {
+            godot --headless "$@" 2>&1 | tee "$RUNNER_TEMP/godot.log"
+
+            if grep -Eq '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/godot.log"; then
+              return 1
+            fi
+          }
+
+          mkdir -p build/{html5,linux,windows}
+          run_godot --editor --import
+          run_godot --export-release Web "$PWD/build/html5/index.html"
+          run_godot --export-release Linux "$PWD/build/linux/LastOrder.x86_64"
+          run_godot --export-release Windows "$PWD/build/windows/LastOrder.exe"
+
+          for output in build/html5/index.{html,js,pck,wasm} \
+            build/linux/LastOrder.x86_64 build/windows/LastOrder.exe; do
+            test -s "$output"
+          done
+
+          build/linux/LastOrder.x86_64 --headless --quit-after 10 2>&1 |
+            tee "$RUNNER_TEMP/linux-smoke.log"
+
+          if grep -Eq '(^|[[:space:]])(SCRIPT )?ERROR:' "$RUNNER_TEMP/linux-smoke.log"; then
+            exit 1
+          fi
+
+      - name: Include license notices
+        shell: bash
+        run: |
+          godot_source="https://raw.githubusercontent.com/godotengine/godot/${GODOT_VERSION}-stable"
+          curl --fail --silent --show-error --location --retry 3 \
+            "$godot_source/LICENSE.txt" -o "$RUNNER_TEMP/Godot-License.txt"
+          curl --fail --silent --show-error --location --retry 3 \
+            "$godot_source/COPYRIGHT.txt" -o "$RUNNER_TEMP/Godot-Third-Party.txt"
+
+          for channel in html5 linux windows; do
+            install -m 644 LICENSE "build/$channel/Last-Order-License.txt"
+            install -m 644 assets/LICENSE.txt "build/$channel/Assets-License.txt"
+            install -m 644 addons/bevel/LICENSE "build/$channel/Bevel-License.txt"
+            install -m 644 "$RUNNER_TEMP"/Godot-*.txt "build/$channel/"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: last-order-builds
+          path: build/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.repository == 'voidref-org/bevel-example' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: last-order-builds
+          path: build/
+
+      - name: Install Butler
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          url="https://broth.itch.zone/butler/linux-amd64/${BUTLER_VERSION}/archive/default"
+          curl --fail --silent --show-error --location --retry 3 "$url" -o butler.zip
+          printf '%s  butler.zip\n' "$BUTLER_SHA256" | sha256sum --check
+          unzip -q butler.zip -d "$RUNNER_TEMP/butler"
+          chmod +x "$RUNNER_TEMP/butler/butler"
+          echo "$RUNNER_TEMP/butler" >> "$GITHUB_PATH"
+
+      - name: Publish Web, Linux, and Windows builds
+        shell: bash
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          : "${BUTLER_API_KEY:?Set the BUTLER_API_KEY repository secret}"
+          chmod +x build/linux/LastOrder.x86_64
+
+          for channel in linux windows html5; do
+            butler push "build/$channel" "$ITCH_PROJECT:$channel" --userversion "$GITHUB_SHA"
+          done
