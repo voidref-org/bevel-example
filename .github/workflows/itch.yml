@@ -85,6 +85,12 @@ jobs:
             exit 1
           fi
 
+          cd "$RUNNER_TEMP"
+          for pack in linux/LastOrder.x86_64 html5/index.pck; do
+            run_godot --main-pack "$GITHUB_WORKSPACE/build/$pack" \
+              --quit-after 10 res://level/level_0001.scn
+          done
+
       - name: Include license notices
         shell: bash
         run: |
